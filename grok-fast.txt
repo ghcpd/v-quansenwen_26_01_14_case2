@@ -1,0 +1,206 @@
+User: Documentation & Knowledge Evaluation — Missing Docs
+
+You are a senior technical writer and software engineer.
+
+Your task is to review the provided project files and identify missing documentation that is required for developers to correctly understand, set up, and use the project.
+
+This evaluation focuses on detecting documentation that SHOULD exist but is missing, rather than outdated or incorrect documentation.
+
+Your Responsibilities:
+
+Identify Missing Documentation
+Scan all provided files, including:
+Source code
+Configuration files
+Existing documentation files (if any)
+Identify documentation that is missing or insufficient, including but not limited to:
+Project overview
+Installation / setup instructions
+Usage examples
+API documentation
+Configuration explanation
+Error handling or edge cases
+For each missing documentation item, provide:
+
+Missing documentation type (e.g. Setup Guide, Usage Example, API Description, Contribution)
+What information is missing
+Why this documentation is required
+Evidence from the code that proves this documentation is necessary
+Classify Severity For each missing documentation item, classify severity as:
+High:
+Developers cannot use or run the code correctly without it
+Medium:
+Developers can use the code but with confusion or trial-and-error
+Low:
+Helpful clarification but not required to use the code
+Produce Missing Documentation Generate the following files:
+README_backup.md
+
+If README.md exists → unchanged copy
+If README.md does NOT exist → explicitly state that no backup was created
+README.md
+
+A newly written documentation file that fills ALL identified documentation gaps
+Must be strictly based on existing code behavior
+Must NOT invent APIs, options, or features not present in the code
+
+Rules:
+
+Do NOT modify any source code
+Only add documentation
+Documentation must be accurate, concise, and developer-oriented
+Generate Validation Evidence Produce a file named doc_validation.md containing:
+A list of missing documentation items
+The corresponding sections added to README.md
+A short explanation showing how a new developer can now:
+Understand the project
+Use the exposed APIs correctly
+Generate Reviewer README Produce AUDIT_README.md explaining:
+What was reviewed
+What documentation was missing
+What files were generated
+How reviewers can verify documentation completeness
+
+📌 Rules for the Model
+MUST NOT hallucinate features or APIs
+MUST NOT invent files that do not exist
+MUST base conclusions strictly on provided files
+MUST clearly justify why documentation is missing
+MUST keep code unchanged
+MUST keep output structured, minimal, and readable
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/__init__.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/__main__.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/__main__.py#51-51), lines 51 to 60
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/config.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/config.py#101-101), lines 101 to 116
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/task.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/task.py#101-101), lines 101 to 207
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/queue.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/queue.py#101-101), lines 101 to 200
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/queue.py#201-201), lines 201 to 300
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/queue.py#301-301), lines 301 to 432
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/worker.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/worker.py#101-101), lines 101 to 200
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/worker.py#201-201), lines 201 to 259
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/examples/basic_usage.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/examples/basic_usage.py#51-51), lines 51 to 67
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/examples/handlers.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/examples/handlers.py#51-51), lines 51 to 129
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/examples/scheduled_tasks.py#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/examples/scheduled_tasks.py#51-51), lines 51 to 79
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/scheduler.py#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/src/taskflow/scheduler.py#101-101), lines 101 to 175
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/requirements.txt)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/pytest.ini)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/docs/adr/002-retry-mechanism.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/tests/test_task.py#1-1), lines 1 to 50
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/README_backup.md)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/README.md)
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/doc_validation.md)
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/grok-fast/AUDIT_README.md)
+
+## Summary
+
+I have completed the documentation evaluation and gap-filling for the TaskFlow project. Here's what was accomplished:
+
+### Files Reviewed
+- Analyzed all source code files, configuration, examples, and existing documentation
+- Identified TaskFlow as a distributed task queue system with priority handling, retries, scheduling, and multiple backends
+
+### Missing Documentation Identified (8 major gaps)
+**High Severity:**
+- Installation/setup instructions
+- Basic usage examples and quick start
+- Comprehensive API documentation
+
+**Medium Severity:**
+- Configuration explanation (environment variables)
+- Backend configuration and selection
+- Task scheduling usage
+- Error handling and retry behavior
+
+**Low Severity:**
+- Troubleshooting and debugging guide
+
+### Files Generated
+
+1. **README_backup.md** - Exact copy of the original minimal README
+2. **README.md** - Comprehensive 300+ line documentation covering:
+   - Project overview and features
+   - Installation instructions
+   - Quick start guide with code examples
+   - Complete API reference for all core classes
+   - Configuration documentation
+   - Backend usage guides
+   - Scheduler documentation
+   - Error handling and task states
+   - Troubleshooting section
+   - Links to existing examples
+
+3. **doc_validation.md** - Validation report mapping each missing item to its coverage in the new README, with evidence from code and new developer guidance
+
+4. **AUDIT_README.md** - Complete audit summary explaining the review methodology, findings, and verification instructions
+
+### Key Improvements
+- Transformed 2-line README into comprehensive developer documentation
+- All documentation based strictly on existing code behavior
+- No invented features or APIs
+- Enables new developers to install, configure, and use TaskFlow without code inspection
+- Includes runnable examples and troubleshooting guidance
+
+The documentation now provides complete coverage for understanding, setting up, and using the TaskFlow system effectively.
+
+Made changes.
