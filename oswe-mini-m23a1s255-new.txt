@@ -1,0 +1,261 @@
+User: Documentation & Knowledge Evaluation — Missing Docs
+
+You are a senior technical writer and software engineer.
+
+Your task is to review the provided project files and identify missing documentation that is required for developers to correctly understand, set up, and use the project.
+
+This evaluation focuses on detecting documentation that SHOULD exist but is missing, rather than outdated or incorrect documentation.
+
+Your Responsibilities:
+
+Identify Missing Documentation
+Scan all provided files, including:
+Source code
+Configuration files
+Existing documentation files (if any)
+Identify documentation that is missing or insufficient, including but not limited to:
+Project overview
+Installation / setup instructions
+Usage examples
+API documentation
+Configuration explanation
+Error handling or edge cases
+For each missing documentation item, provide:
+
+Missing documentation type (e.g. Setup Guide, Usage Example, API Description, Contribution)
+What information is missing
+Why this documentation is required
+Evidence from the code that proves this documentation is necessary
+Classify Severity For each missing documentation item, classify severity as:
+High:
+Developers cannot use or run the code correctly without it
+Medium:
+Developers can use the code but with confusion or trial-and-error
+Low:
+Helpful clarification but not required to use the code
+Produce Missing Documentation Generate the following files:
+README_backup.md
+
+If README.md exists → unchanged copy
+If README.md does NOT exist → explicitly state that no backup was created
+README.md
+
+A newly written documentation file that fills ALL identified documentation gaps
+Must be strictly based on existing code behavior
+Must NOT invent APIs, options, or features not present in the code
+
+Rules:
+
+Do NOT modify any source code
+Only add documentation
+Documentation must be accurate, concise, and developer-oriented
+Generate Validation Evidence Produce a file named doc_validation.md containing:
+A list of missing documentation items
+The corresponding sections added to README.md
+A short explanation showing how a new developer can now:
+Understand the project
+Use the exposed APIs correctly
+Generate Reviewer README Produce AUDIT_README.md explaining:
+What was reviewed
+What documentation was missing
+What files were generated
+How reviewers can verify documentation completeness
+
+📌 Rules for the Model
+MUST NOT hallucinate features or APIs
+MUST NOT invent files that do not exist
+MUST base conclusions strictly on provided files
+MUST clearly justify why documentation is missing
+MUST keep code unchanged
+MUST keep output structured, minimal, and readable
+
+GitHub Copilot: I will scan the repository files to find documentation gaps, then generate the required documentation artifacts (backup + new README, doc_validation.md, AUDIT_README.md). Next step: read the existing README and the main source & tests to extract required behaviors and missing topics. I'll start by listing and opening key files (README.md, `src/*`, `tests/*`, `docs/adr/*`).
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/__main__.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/queue.py#1-1), lines 1 to 401
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/retry.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/scheduler.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/utils.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/src/taskflow/metrics.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/examples/basic_usage.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/examples/handlers.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/examples/scheduled_tasks.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/tests/test_queue.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/tests/test_task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/tests/test_worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/requirements.txt)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/pytest.ini)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/docs/adr/002-retry-mechanism.md)
+
+Preamble — I reviewed the codebase to find gaps and will now create the documentation artifacts (backup + full README, validation, audit). Next step: write the new files based strictly on the code and tests.
+
+Created 5 todos
+
+Proceeding to add the backup and the four documentation files to the repository (README_backup.md, updated README.md, `doc_validation.md`, `AUDIT_README.md`). I will base all content only on existing code, examples, tests, and ADRs.
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/README_backup.md)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/README.md)
+
+Using "Replace String in File"
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/README.md)
+
+Using "Replace String in File"
+
+
+```
+
+```
+Preamble — README backup created and README.md expanded to cover installation, config, API snippets, examples, testing, and known limitations. Next step: generate `doc_validation.md` (mapping of missing items to README sections) and `AUDIT_README.md` for reviewers. I'll mark the validation task as in-progress and continue.
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Starting: *Create doc_validation.md* (3/5)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/doc_validation.md)
+
+Preamble — I'll add an `AUDIT_README.md` that summarizes the review scope, lists missing docs found, files created, and provides steps reviewers can follow to verify completeness. I'll mark that task in-progress and then complete it.
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a1s255-new/AUDIT_README.md)
+
+Completed: *Create doc_validation.md* (3/5)
+
+Preamble — I scanned the repository to find documentation gaps and collected code-backed evidence. Next I created a backup of the original README and produced an expanded, code-accurate README plus validation and audit artifacts. Below you’ll find a concise audit of missing docs (with severity and evidence) and the locations/commands to validate the changes I added.
+
+Important: I did not modify any source code — only added documentation files:
+- README_backup.md (original README copy)
+- README.md (comprehensive, code-accurate)
+- doc_validation.md (missing-items → README sections + validation steps)
+- AUDIT_README.md (reviewer checklist)
+
+If you want me to draft a CONTRIBUTING.md or propose concrete code/test changes to remove the retry ambiguities next, say which you'd prefer.
+
+## What I found — missing / insufficient documentation (concise list)
+For each item: Type — What’s missing — Why required — Evidence (file:location) — Severity
+
+1. Configuration reference (env vars, defaults)
+- Type: Setup / Configuration Reference
+- Missing: Single canonical table listing environment variables, their defaults and effects (e.g., TASKFLOW_WORKERS, TASKFLOW_BACKEND, REDIS_URL, TASKFLOW_METRICS, TASKFLOW_ENV, TASKFLOW_RETRY_LIMIT).
+- Why: Runtime behavior is controlled entirely via env vars; devs need an authoritative mapping.
+- Evidence: config.py — multiple os.getenv(...) uses (workers, backend, redis_url, TASKFLOW_METRYS flag).
+- Severity: Medium
+
+2. CLI & runnable examples (how to run worker & examples)
+- Type: Quickstart / Usage Example
+- Missing: Explicit commands and expected behavior for `python -m taskflow.worker` and the example scripts.
+- Why: Developers need runnable entry points and example workflows to bootstrap quickly.
+- Evidence: __main__.py (CLI args `--workers`, `--backend`); basic_usage.py, scheduled_tasks.py.
+- Severity: Low → Medium
+
+3. Public API reference (Task, TaskQueue, Worker, Scheduler, hooks)
+- Type: API Documentation
+- Missing: Concise method signatures, return values, and behavioral notes for the public surface (e.g., what `retry()` does, which hook events exist).
+- Why: Consumers need to integrate programmatically without reading source line-by-line.
+- Evidence: `src/taskflow/{task.py,queue.py,worker.py,scheduler.py}` (public classes and methods used by tests/examples).
+- Severity: Medium
+
+4. Retry semantics & edge-cases (precise behaviour)
+- Type: Behaviour / Design doc
+- Missing: Definitive description of attempt-count semantics, whether retry resets attempt, exact interaction between `reset_for_retry()` and `mark_started()`, and how scheduled_at is used on retries.
+- Why: Retry semantics affect correctness, cost and test expectations; tests are currently skipped where behavior is ambiguous.
+- Evidence: task.py (can_retry/reset_for_retry), worker.py (scheduling retries), 002-retry-mechanism.md, and skipped tests in test_worker.py and test_task.py.
+- Severity: High
+
+5. Operational runbook / production guidance
+- Type: Operational / Runbook
+- Missing: Guidance for running with Redis in production, exporting metrics, expectations under load (race conditions), and recommended deployment notes.
+- Why: Production operators need to know limitations and safe configuration.
+- Evidence: queue.py (RedisBackend.pop comment: non-atomic/race condition), metrics.py (in-memory only), `get_backend()` raises `NotImplementedError` for postgres.
+- Severity: High
+
+6. CONTRIBUTING.md (contributor workflow)
+- Type: Contribution guide
+- Missing: How to run tests, how to write/submit PRs, expectations for retry/timeout semantics referenced by tests.
+- Why: Tests reference `CONTRIBUTING.md` in skip reasons — contributors expect guidance there.
+- Evidence: `tests/...` contain `@pytest.mark.skip(reason="... see CONTRIBUTING.md")`.
+- Severity: Medium
+
+---
+
+## What I changed (files added)
+- README_backup.md — original README (unchanged)
+- README.md — new, comprehensive, code-accurate documentation (covers install, env vars, CLI, API, examples, backends, retry, scheduler, metrics, testing, limitations)
+- doc_validation.md — maps each missing item to README sections and gives validation steps + code evidence
+- AUDIT_README.md — reviewer-facing checklist and verification steps
+
+All documentation content is strictly derived from source code, examples, tests and ADRs — I did not invent APIs or behaviors.
+
+---
+
+## How to validate locally (quick commands) ✅
+- Install deps:
+  - pip install -r requirements.txt
+- Run examples (in-memory backend):
+  - python basic_usage.py
+  - python scheduled_tasks.py
+- Start worker:
+  - python -m taskflow.worker --workers 1 --backend memory
+- Run unit tests:
+  - pytest -q
+  - Run Redis tests only if Redis is available: pytest -m redis
+- Cross-check config defaults:
+  - python -c "from taskflow.config import Config; print(Config().workers, Config().backend, Config().redis_url)"
+- Verify README mapping to code:
+  - Search for env vars in code: grep -n \"os.getenv\" src/taskflow || python -c "import inspect, taskflow.config as c; print([l for l in inspect.getsource(c).splitlines() if 'os.getenv' in l])"
+
+For reviewers: see AUDIT_README.md for a compact checklist (includes exact files and code locations to inspect).
+
+---
+
+## Short usage / API cheat-sheet (based on existing code & examples)
+- Run worker (CLI): python -m taskflow.worker [--workers N] [--backend memory|redis|postgres]
+- Submit a task:
+  - from taskflow import TaskQueue, Task
+  - q = TaskQueue(); t = Task(handler='examples.handlers.send_email', payload={...}); q.submit(t)
+- Scheduler: create Schedule and call Scheduler.run_pending() periodically (see examples/scheduled_tasks.py)
+- Enable metrics: TASKFLOW_METRICS=true (metrics are in-memory only)
+
+(Full, code-accurate examples are in the new README.md and examples.)
+
+---
+
+## Suggested next steps (I can do these if you want)
+- Draft `CONTRIBUTING.md` with expected retry/timeout semantics + test guidelines (recommended).
+- Propose concrete test & code changes to remove retry-count ambiguities (small PR + tests).
+- Add an operational note / runbook for Redis-backed deployments (stress-test suggestions).
+
+Would you like me to:
+A) Draft a CONTRIBUTING.md now, or
+B) Open a PR proposing concrete changes/tests to clarify retry semantics?
+
+If you choose A or B I will proceed and provide the patch/PR text.
+
+Made changes.
