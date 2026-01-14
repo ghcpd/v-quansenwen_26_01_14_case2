@@ -1,0 +1,163 @@
+User: Documentation & Knowledge Evaluation — Missing Docs
+
+You are a senior technical writer and software engineer.
+
+Your task is to review the provided project files and identify missing documentation that is required for developers to correctly understand, set up, and use the project.
+
+This evaluation focuses on detecting documentation that SHOULD exist but is missing, rather than outdated or incorrect documentation.
+
+Your Responsibilities:
+
+Identify Missing Documentation
+Scan all provided files, including:
+Source code
+Configuration files
+Existing documentation files (if any)
+Identify documentation that is missing or insufficient, including but not limited to:
+Project overview
+Installation / setup instructions
+Usage examples
+API documentation
+Configuration explanation
+Error handling or edge cases
+For each missing documentation item, provide:
+
+Missing documentation type (e.g. Setup Guide, Usage Example, API Description, Contribution)
+What information is missing
+Why this documentation is required
+Evidence from the code that proves this documentation is necessary
+Classify Severity For each missing documentation item, classify severity as:
+High:
+Developers cannot use or run the code correctly without it
+Medium:
+Developers can use the code but with confusion or trial-and-error
+Low:
+Helpful clarification but not required to use the code
+Produce Missing Documentation Generate the following files:
+README_backup.md
+
+If README.md exists → unchanged copy
+If README.md does NOT exist → explicitly state that no backup was created
+README.md
+
+A newly written documentation file that fills ALL identified documentation gaps
+Must be strictly based on existing code behavior
+Must NOT invent APIs, options, or features not present in the code
+
+Rules:
+
+Do NOT modify any source code
+Only add documentation
+Documentation must be accurate, concise, and developer-oriented
+Generate Validation Evidence Produce a file named doc_validation.md containing:
+A list of missing documentation items
+The corresponding sections added to README.md
+A short explanation showing how a new developer can now:
+Understand the project
+Use the exposed APIs correctly
+Generate Reviewer README Produce AUDIT_README.md explaining:
+What was reviewed
+What documentation was missing
+What files were generated
+How reviewers can verify documentation completeness
+
+📌 Rules for the Model
+MUST NOT hallucinate features or APIs
+MUST NOT invent files that do not exist
+MUST base conclusions strictly on provided files
+MUST clearly justify why documentation is missing
+MUST keep code unchanged
+MUST keep output structured, minimal, and readable
+
+GitHub Copilot: Let me scan the repository to find missing or insufficient documentation, then I'll add the requested documentation files (backup, full README, validation, and audit). I'll start by reading the existing README and key source files.
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/queue.py#1-1), lines 1 to 401
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/queue.py#401-401), lines 401 to 432
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/scheduler.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/retry.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/utils.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/metrics.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/src/taskflow/__main__.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/examples/basic_usage.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/examples/handlers.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/examples/scheduled_tasks.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/tests/test_queue.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/tests/test_task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/tests/test_worker.py)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/README_backup.md)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/README.md)
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/doc_validation.md)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-m23a2s165/AUDIT_README.md)
+
+Perfect — I scanned the repository, identified missing documentation, and added comprehensive documentation files that close the gaps you requested.
+
+What I did (short)
+- Backed up original README → README_backup.md ✅
+- Rewrote and expanded README.md to cover install, usage, API, config, examples, tests, and limitations ✅
+- Added doc_validation.md mapping missing items → README sections and validation steps ✅
+- Added AUDIT_README.md summarizing the review and verification steps ✅
+
+Files added
+- README_backup.md
+- README.md (new, expanded)
+- doc_validation.md
+- AUDIT_README.md
+
+Key missing documentation items I found (high-level)
+- Installation & environment variables (High) — developers cannot run project without this.
+- How to run examples and CLI (High) — examples existed but were undocumented.
+- Configuration reference (High) — env vars and defaults are defined in code but not documented.
+- API overview for core classes (Medium) — necessary for integrating the library.
+- Retry semantics, edge cases, and backend guarantees (High/Medium) — code contains TODOs/skipped tests and non-obvious behavior.
+- Testing instructions (Medium)
+
+Where to verify quickly
+1. Install deps: pip install -r requirements.txt
+2. Run examples: python basic_usage.py and python scheduled_tasks.py
+3. Start workers: python -m taskflow.worker --workers 2 --backend memory
+4. Run tests: pytest -q
+
+Next suggested changes (optional)
+- Expand README with a detailed per-class API reference
+- Formalize retry semantics + add tests for skipped cases
+- Add CONTRIBUTING.md and a developer quick-start
+
+If you want one of the suggested follow-ups implemented now (e.g., detailed API reference or formal retry spec + tests), tell me which and I’ll add it next.
+
+— GitHub Copilot (using oswe-mini-m23a2s165)
+
+Made changes.
