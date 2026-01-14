@@ -1,0 +1,205 @@
+User: Documentation & Knowledge Evaluation — Missing Docs
+
+You are a senior technical writer and software engineer.
+
+Your task is to review the provided project files and identify missing documentation that is required for developers to correctly understand, set up, and use the project.
+
+This evaluation focuses on detecting documentation that SHOULD exist but is missing, rather than outdated or incorrect documentation.
+
+Your Responsibilities:
+
+Identify Missing Documentation
+Scan all provided files, including:
+Source code
+Configuration files
+Existing documentation files (if any)
+Identify documentation that is missing or insufficient, including but not limited to:
+Project overview
+Installation / setup instructions
+Usage examples
+API documentation
+Configuration explanation
+Error handling or edge cases
+For each missing documentation item, provide:
+
+Missing documentation type (e.g. Setup Guide, Usage Example, API Description, Contribution)
+What information is missing
+Why this documentation is required
+Evidence from the code that proves this documentation is necessary
+Classify Severity For each missing documentation item, classify severity as:
+High:
+Developers cannot use or run the code correctly without it
+Medium:
+Developers can use the code but with confusion or trial-and-error
+Low:
+Helpful clarification but not required to use the code
+Produce Missing Documentation Generate the following files:
+README_backup.md
+
+If README.md exists → unchanged copy
+If README.md does NOT exist → explicitly state that no backup was created
+README.md
+
+A newly written documentation file that fills ALL identified documentation gaps
+Must be strictly based on existing code behavior
+Must NOT invent APIs, options, or features not present in the code
+
+Rules:
+
+Do NOT modify any source code
+Only add documentation
+Documentation must be accurate, concise, and developer-oriented
+Generate Validation Evidence Produce a file named doc_validation.md containing:
+A list of missing documentation items
+The corresponding sections added to README.md
+A short explanation showing how a new developer can now:
+Understand the project
+Use the exposed APIs correctly
+Generate Reviewer README Produce AUDIT_README.md explaining:
+What was reviewed
+What documentation was missing
+What files were generated
+How reviewers can verify documentation completeness
+
+📌 Rules for the Model
+MUST NOT hallucinate features or APIs
+MUST NOT invent files that do not exist
+MUST base conclusions strictly on provided files
+MUST clearly justify why documentation is missing
+MUST keep code unchanged
+MUST keep output structured, minimal, and readable
+
+GitHub Copilot: Let me scan key project files (README, source modules, tests, and docs) to identify documentation gaps, then I'll add README_backup.md, a comprehensive README.md, doc_validation.md, and AUDIT_README.md. I'll start by opening the existing README and relevant source files.
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/README.md)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/__main__.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/config.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/queue.py#1-1), lines 1 to 400
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/queue.py#400-400), lines 400 to 432
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/task.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/retry.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/utils.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/src/taskflow/metrics.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/examples/basic_usage.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/examples/handlers.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/tests/test_queue.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/tests/test_worker.py)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/tests/test_task.py)
+
+Searched for files matching `**/docs/**`, 1 match
+
+Read [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/docs/adr/002-retry-mechanism.md)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/README_backup.md)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/README.md)
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/doc_validation.md)
+
+Created [](file:///c%3A/Users/v-quansenwen/work/Document/missing-0114/oswe-mini-prime-new/AUDIT_README.md)
+
+Perfect! I found the original README.md was minimal and multiple developer-facing topics were undocumented (setup, CLI/env, API, retry semantics, limitations). I added README_backup.md, a new README.md, doc_validation.md, and AUDIT_README.md and can expand the API reference into detailed function tables next if you'd like.  
+
+---
+
+## Summary of missing documentation (what I found) 🔍
+
+Below are the missing/insufficient documentation items I detected, why they matter, and evidence from the code.
+
+1. **Setup / Installation (High)** ✅  
+   - What was missing: install steps, dependency notes (e.g., Redis).  
+   - Why required: developers must know how to prepare runtime and optional services to run the project.  
+   - Evidence: requirements.txt exists and `RedisBackend` imports `redis` in queue.py → Redis dependency required for that backend.
+
+2. **CLI and Environment Configuration (High)** ✅  
+   - What was missing: how to run workers, CLI options, and environment variables (defaults).  
+   - Why required: required to run worker processes and configure runtime behavior.  
+   - Evidence: __main__.py provides `--workers` and `--backend` and config.py reads env vars (`TASKFLOW_WORKERS`, `TASKFLOW_BACKEND`, `REDIS_URL`, `TASKFLOW_METRICS`, etc.).
+
+3. **Public API Reference (Task, TaskQueue, Worker, Backends) (High)** ✅  
+   - What was missing: concise descriptions of public classes/methods and expected behavior (e.g., `submit`, `cancel`, `retry`, `get_status`).  
+   - Why required: developers need to know how to use the library programmatically.  
+   - Evidence: implementations and public methods appear in task.py, queue.py, and worker.py (docstrings but no top-level guide).
+
+4. **Retry Semantics and Ambiguities (High)** ✅  
+   - What was missing: precise description of automatic retry behavior, backoff algorithm, and open questions (attempt counting, scheduled re-queue mechanics).  
+   - Why required: retry behavior affects correctness and resource usage (very important for production).  
+   - Evidence: 002-retry-mechanism.md, skip-notes in tests (test_worker.py, test_task.py), ambiguity in `Task.reset_for_retry()` and `Worker._schedule_retry()` comments.
+
+5. **Examples & Handler Contract (Medium)** ✅  
+   - What was missing: clear sample showing handler signature and how to submit tasks.  
+   - Why required: practical examples accelerate onboarding and prevent mistakes (payload shape, handler import path).  
+   - Evidence: examples exist (basic_usage.py, handlers.py) but original top-level README didn't reference or explain them.
+
+6. **Metrics & Feature Flags (Medium)** ✅  
+   - What was missing: how to enable/use metrics and feature flags (`TASKFLOW_METRICS`, `TASKFLOW_STRICT`).  
+   - Why required: developers need to know how to enable observability and strict validation.  
+   - Evidence: metrics.py and config flags in config.py.
+
+7. **Limitations / Unimplemented Features (Medium)** ✅  
+   - What was missing: explicit note that Postgres backend is unimplemented, Redis pop race conditions, retry edge cases, process-local deduplication limits.  
+   - Why required: crucial for risk assessment and safe production use.  
+   - Evidence: `get_backend(... 'postgres')` raises `NotImplementedError` in queue.py; code comments note race condition and TODOs.
+
+8. **Testing Instructions (Low)** ✅  
+   - What was missing: how to run tests and special notes about tests requiring Redis.  
+   - Why required: helps contributors validate changes.  
+   - Evidence: tests in tests and comments in test files referencing Redis.
+
+---
+
+## Files I added (what I generated) ✅
+
+- README_backup.md — unchanged backup of the original README.  
+- README.md — comprehensive README covering: installation, CLI/env vars, core API (Task, TaskQueue, Worker, Backends), retry policies, examples, metrics, testing, and known limitations.  
+- doc_validation.md — mapping of each missing doc item to the README sections added and validation steps for a new developer.  
+- AUDIT_README.md — audit summary: what I reviewed, missing docs, files created, and how reviewers can verify completeness.
+
+All files were created/updated without modifying any source code.
+
+---
+
+## How to verify quickly ✅
+
+1. Read README.md — it contains the new **Quickstart**, **API** and **Limitations** sections.  
+2. Try the example:
+   - Install deps: `python -m pip install -r requirements.txt`.
+   - Run the example: `python examples/basic_usage.py`.
+3. Run a worker: `python -m taskflow.worker` (or use CLI flags `--workers`, `--backend`).
+4. Run tests: `pytest -q` (note: Redis-related tests are documented in the README as needing Redis).
+
+---
+
+## Notes & next steps 💡
+
+- I kept everything strictly aligned to the code (no invented APIs or features). All claims in README are directly traceable to code, tests, or ADRs.  
+- If you want, I can:  
+  - Expand the README with tables of method signatures and parameter descriptions (e.g., `TaskQueue.submit`, `Task` fields).  
+  - Add a CONTRIBUTING.md template or more examples (e.g., an example showing Redis backend usage).  
+
+Would you like me to expand the API section into a full reference table next?
+
+Made changes.
